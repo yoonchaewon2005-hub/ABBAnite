@@ -34,9 +34,12 @@
   <main>
     <section class="hero" id="concert">
       <h1>“ An invitation to <em>ABBA’s beautiful night</em> — with your ticket. ”</h1>
+      <div class="ticketbox">
       <button class="ticket" id="ticket" type="button" aria-haspopup="dialog">
         <img src="assets/ticket.webp" width="1350" height="486" alt="ABBAnite Golden Memories 티켓. 2026.09.05 (Sat) 19:00, Ullevi Stadium, Gothenburg. 누르면 좌석과 셋리스트가 열립니다.">
       </button>
+      <canvas id="glitter" aria-hidden="true"></canvas>
+      </div>
       <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
     </section>
 
@@ -106,21 +109,22 @@
       </div>
       <div class="side">
         <p class="desc">ABBA의 “Dancing Queen”에서 영감을 얻은 빈티지 프린트 티셔츠<br>레트로한 그래픽에 디스코 시대의 반짝임을 더해<br>일상 속에서도 무대의 에너지를!</p>
-        <a class="pill big" href="#goods">Style It Now</a>
+        <a class="pill" href="#goods">Style It Now</a>
       </div>
     </section>
   </main>
 
   <footer>
-    <img class="flogo" src="assets/logo.webp" width="999" height="277" alt="ABBAnite">
+    <div class="flogo"><img src="assets/logo.webp" width="999" height="277" alt="ABBAnite"><canvas id="bulbs" aria-hidden="true"></canvas></div>
     <p class="ftitle">ABBA Nite : Golden Memories</p>
     <div class="frow">
       <p class="when">2026.09.05 (Sat) – 19:00<br>Ullevi Stadium, Gothenburg, Sweden</p>
       <div class="follow"><p>Follow us</p>
         <div id="sns"></div>
       </div>
-      <p class="credit">비공식 팬메이드 포트폴리오<br>Designed by cherry studio.<br>실제 공연·판매와 무관한 가상 콘셉트입니다.</p>
+      <p class="credit">Presented by Polar Music &amp; Universal.<br>Designed by cherry studio.<br>© 2025 ABBA Nite Live Experience.</p>
     </div>
+    <p class="unofficial">비공식 팬메이드 포트폴리오 · 실제 공연, 판매와 무관한 가상 콘셉트입니다</p>
   </footer>
 </div>
 
@@ -180,6 +184,7 @@
 </dialog>
 
 <div id="toast" role="status"></div>
+<script src="js/lights.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

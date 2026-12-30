@@ -1,7 +1,12 @@
 {
 /* ───── 여기만 고치면 되는 설정 ───── */
-// SNS 주소를 따옴표 안에 넣으면 버튼이 링크로 바뀝니다.
-const SNS = {Instagram: '', YouTube: '', Spotify: '', X: ''};
+// 푸터 SNS 버튼 주소. 지금은 ABBA 공식 계정입니다. 비워 두면 '준비 중' 안내가 나옵니다.
+const SNS = {
+  Instagram: 'https://www.instagram.com/abba/',
+  YouTube: 'https://www.youtube.com/channel/UCYPs4y5esNqx6ax1CxZws6Q',
+  Spotify: 'https://open.spotify.com/artist/0LcJLqbBmaGUft1e9Mm8HV',
+  X: 'https://x.com/ABBA',
+};
 
 const SERVICES = [
   ['youtube', 'ic-youtube', 'watch', 'https://www.youtube.com/results?search_query=ABBA'],
