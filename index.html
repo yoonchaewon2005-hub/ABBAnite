@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ABBAnite : Golden Memories</title>
+<meta name="claude:search" content="ABBAnite, an unofficial fan-made portfolio website for an imaginary ABBA tribute night. Visitors open a poster invitation, click a concert ticket to pick a seat and spin the set list disc, flip photos for behind stories, play with vinyl song cards and browse concept merchandise. Dark purple, gold and hot pink retro disco look.">
+<meta name="description" content="ABBA의 밤으로 초대합니다. 티켓, 음악, 굿즈를 체험하는 비공식 팬메이드 포트폴리오 웹사이트.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/gem-heart.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baskervville@6.0.1/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baskervville@6.0.1/latin-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baskervville@6.0.1/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baskervville@6.0.1/latin-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baskervville@6.0.1/latin-700-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baskervville-sc@6.0.1/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/monoton@6.0.0/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nanumsquareneo@0.0.5/nanumsquareneo.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ───────── 메인 페이지 ───────── -->
+<div class="view" id="view-main">
+  <header class="top">
+    <a class="logo" href="#main" aria-label="ABBAnite 처음으로"><img src="assets/logo.webp" alt="ABBAnite" width="999" height="277"></a>
+    <nav aria-label="주 메뉴">
+      <a href="#concert">Concert</a>
+      <a href="#music">Music</a>
+      <a href="#items">Items</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="concert">
+      <h1>“ An invitation to <em>ABBA’s beautiful night</em> — with your ticket. ”</h1>
+      <button class="ticket" id="ticket" type="button" aria-haspopup="dialog">
+        <img src="assets/ticket.webp" width="1350" height="486" alt="ABBAnite Golden Memories 티켓. 2026.09.05 (Sat) 19:00, Ullevi Stadium, Gothenburg. 누르면 좌석과 셋리스트가 열립니다.">
+      </button>
+      <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+    </section>
+
+    <section class="icons" id="abba">
+      <h2>Dancing Queen’s Icons</h2>
+      <div class="icons-grid">
+        <button class="story s1" type="button" aria-expanded="false">
+          <img src="assets/abba1.webp" width="487" height="602" alt="눈 내린 창가에 선 ABBA 멤버 네 명">
+          <span class="behind">
+            <strong class="bt">ABBA Behind Story</strong>
+            <span class="bi"><b>1. ‘Dancing Queen’의 초기 제목은 ‘Boogaloo’였다.</b>완성도를 높이기 위해 구조와 리듬이 여러 번 재편성되었다.</span>
+            <span class="bi"><b>2. ABBA 로고의 뒤집힌 ‘B’는 실험적 타이포에서 탄생한 우연한 형태였다.</b>이 베타 디자인이 결국 그룹의 시그니처가 되었다.</span>
+          </span>
+        </button>
+        <div class="facts">
+          <p><b>Debut Year :</b> 1972년<br><b>From :</b> 스웨덴<br><b>Hit Songs :</b> Dancing Queen, Mamma Mia<br><b>Style :</b> 레트로 디스코 사운드<br><b>Awards :</b> 1974 Eurovision Song Contest 우승</p>
+          <p><b>Members :</b> 아그네타 펠트스코그, 애니프리드 린스태드, 베니 앤더슨, 비요른 울바에우스<br><b>Behind the Name :</b> 멤버 이름 앞글자 (Agnetha, Björn, Benny, Anni-Frid)를 조합</p>
+          <a class="readmore" href="#music">Read More →</a>
+        </div>
+        <div class="right">
+          <div class="pair">
+            <button class="story s2" type="button" aria-expanded="false">
+              <img src="assets/abba2.webp" width="327" height="436" alt="푸른 조명 무대에서 손을 맞잡고 노래하는 두 보컬">
+              <span class="behind">
+                <strong class="bt">ABBA Behind Story</strong>
+                <span class="bi"><b>1. ‘Take a Chance on Me’의 코러스는 멤버들의 숨소리까지 활용해 완성됐다.</b>ABBA는 후렴의 독특한 리듬감을 만들기 위해 실제 호흡 소리를 리듬처럼 레이어링했다.</span>
+                <span class="bi"><b>2. ABBA는 스톡홀름의 Polar Studio에서 수십 번의 보컬 레이어를 쌓으며 사운드를 완성했다.</b>ABBA 특유의 ‘두 목소리가 하나처럼 들리는’ 사운드는 이때 확립된 기법이었다.</span>
+              </span>
+            </button>
+            <button class="story s3" type="button" aria-expanded="false">
+              <img src="assets/abba3.webp" width="291" height="435" alt="위에서 내려다본 스튜디오, 건반을 둘러싼 멤버들">
+              <span class="behind">
+                <strong class="bt">ABBA Behind Story</strong>
+                <span class="bi"><b>1. ‘Mamma Mia’의 제목은 감탄사 느낌이 좋아 즉흥적으로 정해졌다.</b>완성 후 모든 스태프가 “싱글로 내야 한다”고 평가할 만큼 강렬했다.</span>
+                <span class="bi"><b>2. ‘Super Trouper’는 대형 스포트라이트 장비에서 따온 이름이다.</b>공연자의 고독과 조명의 대비를 상징적으로 표현한 곡이다.</span>
+              </span>
+            </button>
+          </div>
+          <p class="bio">1970년대 초, 스웨덴 스톡홀름의 작은 스튜디오에서 네 명의 음악가가 만났다. ABBA는 서로의 이름 Agnetha, Björn, Benny, Anni-Frid의 머리글자를 모아 ‘ABBA’라 불렀다. 1974년, 유로비전 송 콘테스트 무대에서 〈Waterloo〉로 우승을 거머쥔 순간, ABBA는 유럽 팝의 상징이 되었다. 반짝이는 의상, 화려한 조명, 그리고 특유의 레트로 사운드 — ABBA의 음악은 시대를 지나도 여전히 새롭고, 지금 이 순간에도 수많은 아티스트들에게 영감을 주고 있다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="goods g-badge" id="items">
+      <div class="frame" data-frame="badge"><img class="photo" src="assets/badge.webp" width="578" height="578" alt="ABBAnite 메탈 뱃지 세트 앞면과 뒷면"></div>
+      <div class="copy">
+        <h2>ABBA Star Metal<br>Badge Set</h2>
+        <p class="tag">Pin the rhythm. Feel the era.</p>
+        <p class="desc">무대 조명 아래의 반짝임을 그대로 담은 메탈 뱃지입니다.<br>골드와 핑크, 딥 퍼플 컬러가 조화되어<br>소장만으로도 레트로 감성이 살아납니다.</p>
+        <a class="pill" href="#goods">See the Collection</a>
+      </div>
+    </section>
+    <section class="goods g-mug">
+      <div class="copy">
+        <h2>Mamma Mug!</h2>
+        <p class="tag">Where music meets your morning</p>
+        <p class="desc">ABBA의 “Mamma Mia”에서 영감을 얻은 레트로 시크 세라믹 머그.<br>클래식한 디자인에 디스코의 화려함을 더해<br>하루의 첫 모닝커피를 더욱 특별하게 만들어줍니다.<br>한 모금마다 추억과 음악이 스며드는 듯한 기분을 선사해요!</p>
+        <a class="pill" href="#goods">View the Mug</a>
+      </div>
+      <div class="frame" data-frame="mug"><img class="photo" src="assets/mug.webp" width="543" height="543" alt="ABBAnite 그래픽이 들어간 흰색 머그와 받침"></div>
+    </section>
+    <section class="goods g-tee">
+      <div class="frame" data-frame="tee"><img class="photo" src="assets/tee.webp" width="1098" height="700" alt="행거에 걸린 검정, 흰색 ABBAnite 티셔츠"></div>
+      <div class="copy">
+        <h2>Dancing Queen Vintage Tee</h2>
+        <p class="tag">Vintage vibes for dancing souls.</p>
+      </div>
+      <div class="side">
+        <p class="desc">ABBA의 “Dancing Queen”에서 영감을 얻은 빈티지 프린트 티셔츠<br>레트로한 그래픽에 디스코 시대의 반짝임을 더해<br>일상 속에서도 무대의 에너지를!</p>
+        <a class="pill big" href="#goods">Style It Now</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <img class="flogo" src="assets/logo.webp" width="999" height="277" alt="ABBAnite">
+    <p class="ftitle">ABBA Nite : Golden Memories</p>
+    <div class="frow">
+      <p class="when">2026.09.05 (Sat) – 19:00<br>Ullevi Stadium, Gothenburg, Sweden</p>
+      <div class="follow"><p>Follow us</p>
+        <div id="sns"></div>
+      </div>
+      <p class="credit">비공식 팬메이드 포트폴리오<br>Designed by cherry studio.<br>실제 공연·판매와 무관한 가상 콘셉트입니다.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ───────── Music 페이지 ───────── -->
+<main class="view" id="view-music" hidden>
+  <h1 class="sr">Music</h1>
+  <div class="cards" id="cards" tabindex="0" role="region" aria-label="ABBA 노래 카드"></div>
+  <div class="hint">
+    <button class="arrow" id="prev" type="button" aria-label="이전 카드"></button>
+    <p>좌우로 이동해보세요 !<small>LP를 누르면 돌아가요</small></p>
+    <button class="arrow next" id="next" type="button" aria-label="다음 카드"></button>
+  </div>
+  <a class="back" href="#main">Back to ABBA</a>
+  <section class="listen" aria-label="ABBA 음악 듣기">
+    <img class="lbg" src="assets/music-bg.webp" alt="">
+    <img class="thumb" src="assets/music-thumb.webp" width="123" height="123" alt="">
+    <h2>ABBA</h2>
+    <ul id="services"></ul>
+    <p class="cookie">각 버튼을 누르면 해당 서비스의 ABBA 검색 화면이 새 창으로 열립니다.<br>이 사이트는 쿠키를 사용하지 않으며, 제휴 링크도 없습니다.</p>
+  </section>
+</main>
+
+<!-- ───────── 굿즈 상세 페이지 ───────── -->
+<main class="view" id="view-goods" hidden>
+  <div class="gtitle"><h1>ABBA Collection</h1><p>Shining Pieces for ABBA Lovers</p></div>
+  <div class="glist" id="glist"></div>
+  <a class="back return" href="#items">Return</a>
+</main>
+
+<!-- ───────── 포스터 팝업 ───────── -->
+<dialog id="poster" aria-label="ABBA nite 초대장">
+  <div class="pbox" tabindex="-1" autofocus>
+    <img src="assets/poster.webp" width="745" height="994" alt="ABBA nite : Golden Memories 포스터. Ullevi Stadium, Gothenburg, Sweden. 2026.09.05 (Sat) 19:00. 여러분을 ABBA Concert에 초대합니다.">
+    <span class="pfix" aria-hidden="true">Memories</span>
+    <span class="pcredit">Unofficial fan-made portfolio</span>
+    <button class="getticket" type="button">Get your ticket</button>
+  </div>
+</dialog>
+
+<!-- ───────── 좌석 / 셋리스트 창 ───────── -->
+<dialog id="detail" aria-labelledby="dt">
+  <div class="dbox">
+    <h2 id="dt">상세 정보</h2>
+    <button class="x" type="button" aria-label="닫기"></button>
+    <section class="seat">
+      <h3>좌석 확인</h3>
+      <div class="map" id="map"></div>
+      <p id="seatmsg" aria-live="polite"></p>
+    </section>
+    <section class="setlist" aria-label="셋리스트">
+      <button id="disc" type="button" aria-pressed="false" aria-label="셋리스트 디스크 돌리기">
+        <img src="assets/setlist-disc.webp" width="640" height="640" alt="Set List: 1 Arrival (Intro), 2 Honey Honey, 3 Mamma Mia!, 4 Take a Chance on Me, 5 I Have a Dream, 6 Super Trouper, 7 Waterloo, 8 The Winner Takes It All, 9 Dancing Queen">
+      </button>
+      <p>디스크를 눌러 돌려보세요</p>
+    </section>
+  </div>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="js/main.js"></script>
+</body>
+</html>
