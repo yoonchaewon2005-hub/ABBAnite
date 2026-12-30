@@ -20,7 +20,7 @@
 | `index.html` | 메인, Music, 굿즈 상세, 팝업 화면 |
 | `css/style.css` | 디자인 (PC와 모바일) |
 | `js/main.js` | 동작. 맨 위 `SNS`에서 푸터 버튼 주소를 바꿀 수 있습니다 |
-| `js/lights.js` | 푸터 전구 깜빡임, 티켓 반짝이 |
+| `js/lights.js` | 푸터 전구 깜빡임, 티켓 금빛 불빛 |
 | `assets/` | 이미지 |
 
 ## 저작권

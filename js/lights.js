@@ -53,50 +53,36 @@ if (!calm) stage(document.getElementById('bulbs'), (g, w, h, dt, t) => {
   }
 });
 
-/* ───── 티켓 반짝이: 마우스를 올린 동안 계속. 터치 기기에서는 은은하게 항상 ───── */
+/* ───── 티켓 불빛: 마우스를 올린 동안 금빛 전구 불빛이 천천히 떠오른다. 터치 기기에서는 은은하게 항상 ───── */
 const ticket = document.getElementById('ticket'), touch = matchMedia('(hover:none)').matches;
-const COLORS = ['#ffe094', '#fff6d6', '#e2ae69', '#ff7ac0', '#ffffff'];
-let hot = false, bits = [], owed = 0;
-ticket.addEventListener('pointerenter', () => { hot = true; owed = 45; });
+const GOLD = ['255,224,148', '226,174,105'];   // 티켓 테두리색 · 메뉴 글자색
+let hot = false, lights = [], owed = 0;
+ticket.addEventListener('pointerenter', () => { hot = true; owed = 6; });
 ticket.addEventListener('pointerleave', () => hot = false);
-ticket.addEventListener('focus', () => { if (ticket.matches(':focus-visible')) { hot = true; owed = 45; } });
+ticket.addEventListener('focus', () => { if (ticket.matches(':focus-visible')) hot = true; });
 ticket.addEventListener('blur', () => hot = false);
 
-function star(g, n, r, k) {
-  g.beginPath();
-  for (let i = 0; i < n * 2; i++) { const a = Math.PI * i / n - Math.PI / 2, q = i % 2 ? r * k : r; g.lineTo(Math.cos(a) * q, Math.sin(a) * q); }
-  g.closePath(); g.fill();
-}
 if (!calm) stage(document.getElementById('glitter'), (g, w, h, dt) => {
   // 캔버스 안에서 티켓이 차지하는 영역
   const L = w * .109, T = h * .209, W = w * .782, H = h * .582, u = Math.max(w / 1728, .42);
-  owed += dt * (hot ? 75 : touch ? 9 : 0);
-  while (owed >= 1 && bits.length < 260) {
+  owed += dt * (hot ? 15 : touch ? 4 : 0);
+  while (owed >= 1) {
     owed--;
-    // 티켓 테두리의 임의 지점에서 바깥으로 튀어나온다
-    const p = Math.random() * (W + H) * 2;
-    let x, y, nx = 0, ny = 0;
-    if (p < W) { x = L + p; y = T; ny = -1; }
-    else if (p < W * 2) { x = L + p - W; y = T + H; ny = 1; }
-    else if (p < W * 2 + H) { x = L; y = T + p - W * 2; nx = -1; }
-    else { x = L + W; y = T + p - W * 2 - H; nx = 1; }
-    const v = (60 + Math.random() * 190) * u, side = (Math.random() - .5) * 130 * u;
-    bits.push({x, y, vx: nx * v + (ny ? side : 0), vy: ny * v + (nx ? side : 0) - 25 * u, life: 0, max: .9 + Math.random() * 1.2, r: (4 + Math.random() ** 2 * 15) * u,
-      a: Math.random() * 6.3, spin: (Math.random() - .5) * 5, kind: Math.random(), c: COLORS[Math.random() * COLORS.length | 0], tw: 7 + Math.random() * 9});
+    // 티켓 테두리에서 태어난다
+    const p = Math.random() * (W + H) * 2, big = Math.random() < .25;
+    const [x, y] = p < W ? [L + p, T] : p < W * 2 ? [L + p - W, T + H] : p < W * 2 + H ? [L, T + p - W * 2] : [L + W, T + p - W * 2 - H];
+    lights.push({x, y, vx: (x - L - W / 2) / W * 26 * u, vy: -(10 + Math.random() * 22) * u, r: (big ? 38 + Math.random() * 22 : 15 + Math.random() * 11) * u,
+      top: big ? .38 : .95, life: 0, max: 2.4 + Math.random() * 2, ph: Math.random() * 6.3, c: GOLD[Math.random() * 2 | 0]});
   }
-  owed = Math.min(owed, 60);
   g.globalCompositeOperation = 'lighter';
-  bits = bits.filter(b => (b.life += dt) < b.max);
-  for (const b of bits) {
-    const drag = Math.exp(-1.7 * dt), q = b.life / b.max;
-    b.vx *= drag; b.vy = b.vy * drag + 70 * u * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.spin * dt;
-    g.save(); g.translate(b.x, b.y); g.rotate(b.a);
-    g.globalAlpha = Math.min(1, (1 - q) * 1.8) * (.65 + .35 * Math.sin(b.life * b.tw));
-    g.fillStyle = g.shadowColor = b.c; g.shadowBlur = 10 * u;
-    if (b.kind < .45) star(g, 4, b.r * 1.25, .16);
-    else if (b.kind < .75) star(g, 5, b.r * .85, .45);
-    else { g.beginPath(); g.arc(0, 0, b.r * .28, 0, 7); g.fill(); }
-    g.restore();
+  lights = lights.filter(b => (b.life += dt) < b.max);
+  for (const b of lights) {
+    b.x += (b.vx + Math.sin(b.life * 1.3 + b.ph) * 9 * u) * dt; b.y += b.vy * dt;
+    // 부드럽게 켜졌다 꺼지는 전구
+    const v = Math.sin(Math.PI * b.life / b.max) * b.top * (.85 + .15 * Math.sin(b.life * 4 + b.ph));
+    const a = g.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+    a.addColorStop(0, `rgba(${b.c},${v})`); a.addColorStop(.18, `rgba(${b.c},${v * .75})`); a.addColorStop(.45, `rgba(${b.c},${v * .2})`); a.addColorStop(1, `rgba(${b.c},0)`);
+    g.fillStyle = a; g.fillRect(b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
   }
 });
 }
